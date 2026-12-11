@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nextmove"
+version = "0.1.0"
+description = "Next Move - a personal agent that decides what to do with a new opportunity, and when to say nothing."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+deep = ["deepagents>=0.7", "langchain>=1.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+nextmove = "nextmove.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

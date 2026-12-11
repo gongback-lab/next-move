@@ -1,0 +1,48 @@
+{
+  "title": "승인하지 않은 건은 다시 묻지 않는다",
+  "events": [
+    {
+      "id": "e-06a",
+      "type": "opportunity.new",
+      "at": "2026-12-11T09:22:00+09:00",
+      "payload": {
+        "opportunity": {
+          "id": "contest-ai-life-essay",
+          "source": "aifactory",
+          "source_url": "https://example.org/contest/ai-life-essay",
+          "title": "생활 속 AI 활용 수기 공모전",
+          "org": "생활기술문화원",
+          "kind": "contest",
+          "deadline": "2027-01-10T18:00:00+09:00",
+          "opened_at": "2026-12-10T10:00:00+09:00",
+          "eligibility": {
+            "min_age": 19,
+            "regions": [],
+            "team_size": [
+              1,
+              1
+            ]
+          },
+          "requirements": [
+            "수기 2,000자",
+            "사용 사진 2장"
+          ],
+          "prize": "우수 100만 원",
+          "effort_hours": 4,
+          "team_allowed": false,
+          "body": "AI를 실제 생활에 써 본 경험을 수기로 공모합니다. 개인 참가만 가능합니다.",
+          "fetched_at": "2026-12-11T08:52:00+09:00"
+        }
+      }
+    },
+    {
+      "id": "e-06b",
+      "type": "approval.result",
+      "at": "2026-12-11T09:30:00+09:00",
+      "payload": {
+        "approval_id": "ap-contest-ai-life-essay",
+        "result": "rejected"
+      }
+    }
+  ]
+}

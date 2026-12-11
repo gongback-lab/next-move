@@ -1,0 +1,29 @@
+{
+  "id": "hackathon-univ-ai-2027",
+  "source": "daker",
+  "source_url": "https://example.org/hackathon/univ-ai-2027",
+  "title": "2027 전국 대학생 AI 해커톤",
+  "org": "한국대학AI협의회",
+  "kind": "hackathon",
+  "deadline": "2026-12-27T23:59:00+09:00",
+  "opened_at": "2026-12-09T09:00:00+09:00",
+  "eligibility": {
+    "min_age": 18,
+    "student_only": true,
+    "regions": [],
+    "team_size": [
+      2,
+      4
+    ]
+  },
+  "requirements": [
+    "작동하는 프로토타입",
+    "3분 데모 영상",
+    "팀 소개서"
+  ],
+  "prize": "총 1,000만 원",
+  "effort_hours": 20,
+  "team_allowed": true,
+  "body": "대학생 팀을 대상으로 하는 AI 해커톤입니다. 재학생만 참가할 수 있습니다.",
+  "fetched_at": "2026-12-11T08:44:00+09:00"
+}

@@ -1,0 +1,41 @@
+{
+  "title": "이번 주 여력을 넘는 일은 미룬다",
+  "events": [
+    {
+      "id": "e-08",
+      "type": "opportunity.new",
+      "at": "2026-12-11T09:34:00+09:00",
+      "payload": {
+        "opportunity": {
+          "id": "hackathon-big-app",
+          "source": "devpost",
+          "source_url": "https://example.org/hackathon/big-app",
+          "title": "글로벌 AI 앱 개발 해커톤",
+          "org": "Global AI Builders",
+          "kind": "hackathon",
+          "deadline": "2027-01-05T10:00:00+09:00",
+          "opened_at": "2026-12-10T10:00:00+09:00",
+          "eligibility": {
+            "min_age": 18,
+            "regions": [],
+            "team_size": [
+              1,
+              6
+            ]
+          },
+          "requirements": [
+            "작동하는 앱",
+            "배포 링크",
+            "5분 데모 영상",
+            "기술 문서"
+          ],
+          "prize": "$20,000",
+          "effort_hours": 40,
+          "team_allowed": true,
+          "body": "AI 앱을 처음부터 끝까지 만들어 제출하는 글로벌 해커톤입니다.",
+          "fetched_at": "2026-12-11T08:56:00+09:00"
+        }
+      }
+    }
+  ]
+}

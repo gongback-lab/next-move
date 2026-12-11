@@ -1,0 +1,129 @@
+[
+  {
+    "event_id": "e-06a",
+    "opportunity_id": "contest-ai-life-essay",
+    "verdict": "act",
+    "reason_code": "NEW_MATCH_PREPARED",
+    "reason": "관심 분야와 맞고 아직 신청 전이라 지원 초안과 일정을 준비했습니다. 접수는 승인 대기입니다.",
+    "evidence": [
+      "원문 https://example.org/contest/ai-life-essay",
+      "관심 키워드 1개 일치",
+      "마감 01-10 18:00",
+      "제출물 2항목"
+    ],
+    "steps": [
+      {
+        "tool": "read_source",
+        "args": {
+          "opportunity_id": "contest-ai-life-essay"
+        },
+        "result": {
+          "found": true,
+          "opportunity_id": "contest-ai-life-essay",
+          "title": "생활 속 AI 활용 수기 공모전",
+          "deadline": "2027-01-10T18:00:00+09:00",
+          "requirements": [
+            "수기 2,000자",
+            "사용 사진 2장"
+          ],
+          "eligibility": {
+            "min_age": 19,
+            "regions": [],
+            "team_size": [
+              1,
+              1
+            ]
+          },
+          "body_excerpt": "AI를 실제 생활에 써 본 경험을 수기로 공모합니다. 개인 참가만 가능합니다.",
+          "source_url": "https://example.org/contest/ai-life-essay"
+        }
+      },
+      {
+        "tool": "read_ledger",
+        "args": {
+          "opportunity_id": "contest-ai-life-essay"
+        },
+        "result": {
+          "opportunity_id": "contest-ai-life-essay",
+          "seen_before": false,
+          "last_version": null,
+          "application_status": null,
+          "open_applications": 0
+        }
+      },
+      {
+        "tool": "find_same_event",
+        "args": {
+          "opportunity_id": "contest-ai-life-essay"
+        },
+        "result": {
+          "fingerprint": "2c681c90d81cd3c1",
+          "matches": []
+        }
+      },
+      {
+        "tool": "write_artifact",
+        "args": {
+          "name": "draft_contest-ai-life-essay.md"
+        },
+        "result": {
+          "path": "/workspace/work/next-move/state/reference/06_approval_rejected/outbox/draft_contest-ai-life-essay.md",
+          "bytes": 1206
+        }
+      },
+      {
+        "tool": "write_artifact",
+        "args": {
+          "name": "deadline_contest-ai-life-essay.ics"
+        },
+        "result": {
+          "path": "/workspace/work/next-move/state/reference/06_approval_rejected/outbox/deadline_contest-ai-life-essay.ics",
+          "bytes": 482
+        }
+      },
+      {
+        "tool": "request_approval",
+        "args": {
+          "approval_id": "ap-contest-ai-life-essay",
+          "action": "submit_application"
+        },
+        "result": {
+          "approval_id": "ap-contest-ai-life-essay",
+          "action": "submit_application",
+          "status": "pending"
+        }
+      }
+    ],
+    "artifacts": [
+      "/workspace/work/next-move/state/reference/06_approval_rejected/outbox/draft_contest-ai-life-essay.md",
+      "/workspace/work/next-move/state/reference/06_approval_rejected/outbox/deadline_contest-ai-life-essay.ics"
+    ],
+    "approval_required": true,
+    "pending_action": {
+      "approval_id": "ap-contest-ai-life-essay",
+      "action": "submit_application",
+      "deadline": "2027-01-10T18:00:00+09:00"
+    },
+    "next_check": "2027-01-09T18:00:00+09:00",
+    "decided_at": "2026-12-11T09:40:14.149494+09:00"
+  },
+  {
+    "event_id": "e-06b",
+    "opportunity_id": "contest-ai-life-essay",
+    "verdict": "silent",
+    "reason_code": "APPROVAL_REJECTED",
+    "reason": "승인하지 않으셨으므로 보내지 않았고, 같은 건을 다시 묻지 않습니다.",
+    "evidence": [
+      "승인 ap-contest-ai-life-essay",
+      "거절 기록 저장"
+    ],
+    "steps": [],
+    "artifacts": [],
+    "approval_required": false,
+    "pending_action": {
+      "title": "생활 속 AI 활용 수기 공모전"
+    },
+    "next_check": null,
+    "decided_at": "2026-12-11T09:40:14.336184+09:00"
+  }
+]

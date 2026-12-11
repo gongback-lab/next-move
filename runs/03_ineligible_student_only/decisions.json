@@ -1,0 +1,70 @@
+[
+  {
+    "event_id": "e-03",
+    "opportunity_id": "hackathon-univ-ai-2027",
+    "verdict": "decline",
+    "reason_code": "INELIGIBLE_STUDENT",
+    "reason": "재학생 전용 공고입니다.",
+    "evidence": [
+      "원문 https://example.org/hackathon/univ-ai-2027"
+    ],
+    "steps": [
+      {
+        "tool": "read_source",
+        "args": {
+          "opportunity_id": "hackathon-univ-ai-2027"
+        },
+        "result": {
+          "found": true,
+          "opportunity_id": "hackathon-univ-ai-2027",
+          "title": "2027 전국 대학생 AI 해커톤",
+          "deadline": "2026-12-27T23:59:00+09:00",
+          "requirements": [
+            "작동하는 프로토타입",
+            "3분 데모 영상",
+            "팀 소개서"
+          ],
+          "eligibility": {
+            "min_age": 18,
+            "student_only": true,
+            "regions": [],
+            "team_size": [
+              2,
+              4
+            ]
+          },
+          "body_excerpt": "대학생 팀을 대상으로 하는 AI 해커톤입니다. 재학생만 참가할 수 있습니다.",
+          "source_url": "https://example.org/hackathon/univ-ai-2027"
+        }
+      },
+      {
+        "tool": "read_ledger",
+        "args": {
+          "opportunity_id": "hackathon-univ-ai-2027"
+        },
+        "result": {
+          "opportunity_id": "hackathon-univ-ai-2027",
+          "seen_before": false,
+          "last_version": null,
+          "application_status": null,
+          "open_applications": 0
+        }
+      },
+      {
+        "tool": "find_same_event",
+        "args": {
+          "opportunity_id": "hackathon-univ-ai-2027"
+        },
+        "result": {
+          "fingerprint": "e1d8a84d18f04d58",
+          "matches": []
+        }
+      }
+    ],
+    "artifacts": [],
+    "approval_required": false,
+    "pending_action": null,
+    "next_check": null,
+    "decided_at": "2026-12-11T09:40:12.686303+09:00"
+  }
+]

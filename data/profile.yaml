@@ -1,0 +1,25 @@
+{
+  "name": "정민서",
+  "birth_date": "2002-04-18",
+  "student_status": "none",
+  "region": "서울",
+  "goals": [
+    "공모전 수상",
+    "해커톤 참가",
+    "블로그 재개"
+  ],
+  "interests": [
+    "AI",
+    "공모전",
+    "해커톤",
+    "자동화",
+    "글쓰기"
+  ],
+  "avoid": [
+    "정치",
+    "종교"
+  ],
+  "weekly_hours": 12,
+  "quiet_days_before_deadline": 0,
+  "max_open_items": 12
+}

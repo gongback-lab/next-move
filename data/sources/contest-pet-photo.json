@@ -1,0 +1,27 @@
+{
+  "id": "contest-pet-photo",
+  "source": "contestkorea",
+  "source_url": "https://example.net/notice/9100",
+  "title": "반려동물 사진 공모전",
+  "org": "동물사랑협회",
+  "kind": "contest",
+  "deadline": "2026-12-26T18:00:00+09:00",
+  "opened_at": "2026-12-11T07:00:00+09:00",
+  "eligibility": {
+    "min_age": 19,
+    "regions": [],
+    "team_size": [
+      1,
+      1
+    ]
+  },
+  "requirements": [
+    "사진 1장",
+    "참가 신청서"
+  ],
+  "prize": "상품권 50만 원",
+  "effort_hours": 2,
+  "team_allowed": false,
+  "body": "반려동물과 함께한 순간을 담은 사진을 공모합니다.",
+  "fetched_at": "2026-12-11T08:54:00+09:00"
+}
