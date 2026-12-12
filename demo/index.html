@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>다음수 — Next Move · Deep Agents</title>
+<style>
+  :root{
+    --bg:#0b1020; --panel:#141c33; --panel2:#1b2542; --line:#2a365a;
+    --text:#e8edf7; --muted:#9aa8c7; --accent:#7cc4ff; --act:#3ddc97;
+    --silent:#8b96b3; --decline:#ff8a7a; --defer:#ffd166;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
+    font-family:"Noto Sans CJK KR","Noto Sans KR",system-ui,sans-serif;}
+  .wrap{display:grid;grid-template-columns:300px 1fr;height:100%}
+  aside{border-right:1px solid var(--line);padding:22px 18px;background:#0d1428}
+  .brand{font-size:26px;font-weight:800;letter-spacing:-.5px}
+  .brand small{display:block;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.08em;margin-top:6px}
+  .scenes{margin-top:26px;display:flex;flex-direction:column;gap:10px}
+  .scene{all:unset;cursor:pointer;padding:12px 14px;border:1px solid var(--line);border-radius:12px;
+    background:var(--panel);display:block;transition:.15s}
+  .scene:hover{border-color:var(--accent)}
+  .scene.on{border-color:var(--accent);background:var(--panel2);box-shadow:0 0 0 1px var(--accent) inset}
+  .scene b{font-size:15px}
+  .scene span{display:block;font-size:12px;color:var(--muted);margin-top:5px;line-height:1.45}
+  .foot{margin-top:auto;position:absolute;bottom:18px;font-size:11px;color:#6d7a99;line-height:1.6}
+  main{padding:26px 34px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+  h1{font-size:22px;margin:0 0 4px;font-weight:750;letter-spacing:-.3px}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:22px;flex:1;min-height:0}
+  .col{min-height:0;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+  .colhead{font-size:12px;color:var(--muted);letter-spacing:.1em;margin-bottom:8px}
+  .steps{display:flex;flex-direction:column;gap:8px;overflow:hidden}
+  .step{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 13px;
+    animation:in .35s ease both;min-width:0}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .step .n{font-size:11px;color:#6d7a99;margin-right:8px}
+  .step code{font-family:"DejaVu Sans Mono",monospace;font-size:13px;color:var(--accent)}
+  .step .res{font-size:12.5px;color:#b9c6e2;margin-top:5px;line-height:1.5;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .step .res em{font-style:normal;color:#7f8dab}
+  .decision{border-radius:14px;padding:16px 18px;border:1px solid var(--line);background:var(--panel2);
+    animation:in .4s ease both}
+  .verdict{font-size:30px;font-weight:800;letter-spacing:-.5px}
+  .verdict.act{color:var(--act)} .verdict.silent{color:var(--silent)}
+  .verdict.decline{color:var(--decline)} .verdict.defer{color:var(--defer)}
+  .code{font-family:"DejaVu Sans Mono",monospace;font-size:12px;color:var(--muted);margin-top:2px}
+  .reason{font-size:14.5px;line-height:1.6;margin-top:12px}
+  .ev{margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.7}
+  .ev b{color:#c9d5ee;font-weight:600}
+  .files{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+  .file{font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:#c9d5ee}
+  .artifact{margin-top:12px;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;
+    font-size:11.5px;color:#b9c6e2;line-height:1.55;max-height:150px;overflow:hidden;white-space:pre-wrap}
+  .empty{color:#5d6a88;font-size:14px;margin-top:20px}
+  .typing{display:inline-block;width:8px;height:16px;background:var(--accent);animation:blink .9s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside>
+    <div class="brand">다음수<small>NEXT MOVE · LANGCHAIN DEEP AGENTS</small></div>
+    <div class="scenes" id="scenes"></div>
+    <div class="foot">공고 → 판단 → 초안.<br>할 일이 없으면 아무 말도 하지 않습니다.<br>접수는 승인 전 실행하지 않습니다.</div>
+  </aside>
+  <main>
+    <h1 id="title">새 공고 · 맞는 공고</h1>
+    <div class="sub" id="why">관심 분야에 맞고 아직 신청 전 → 초안과 일정을 만들고 접수는 승인 대기</div>
+    <div class="grid">
+      <div class="col">
+        <div class="colhead">도구 호출 <span id="clock" style="color:#4f5c7a"></span></div>
+        <div class="steps" id="steps"><div class="empty">장면을 고르면 엔진이 실제로 실행됩니다.</div></div>
+      </div>
+      <div class="col">
+        <div class="colhead">판단과 결과</div>
+        <div id="out"><div class="empty">아직 판단 없음</div></div>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+const state = {scenes: [], busy: false};
+
+const fmt = (v) => {
+  if (v === null || v === undefined) return "—";
+  if (typeof v === "object") {
+    const s = JSON.stringify(v, (k, x) => (typeof x === "string" && x.length > 90 ? x.slice(0, 90) + "…" : x));
+    return s.length > 220 ? s.slice(0, 220) + "…" : s;
+  }
+  return String(v);
+};
+
+// A short line a viewer can read in two seconds, instead of raw JSON.
+const summarise = (step) => {
+  const r = step.result || {};
+  switch (step.tool) {
+    case "read_source":
+      return r.found
+        ? `원문 확인 · 마감 ${String(r.deadline).slice(0, 16).replace("T", " ")} · 제출물 ${(r.requirements || []).length}항목`
+        : "원문 없음";
+    case "read_profile":
+      return `나이 ${r.age} · ${r.student_status} · 주당 ${r.weekly_hours}시간`;
+    case "read_ledger":
+      return `본 적 ${r.seen_before ? "있음" : "없음"} · 신청 ${r.application_status || "전"} · 진행 중 ${r.open_applications}건`;
+    case "find_same_event":
+      return `다른 출처 같은 공고 ${(r.matches || []).length}건`;
+    case "read_past_decisions":
+      return `과거 판단 ${r.count}건`;
+    case "write_artifact":
+      return `${String(r.path || "").split("/").pop()} · ${r.bytes}바이트`;
+    case "request_approval":
+      return `승인 대기 · ${r.action} (${r.status})`;
+    case "write_decision":
+      return `${r.verdict} · ${r.reason_code}`;
+    default:
+      return fmt(r);
+  }
+};
+
+async function load() {
+  const r = await fetch("/api/scenes");
+  state.scenes = await r.json();
+  const box = document.getElementById("scenes");
+  state.scenes.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.className = "scene" + (i === 0 ? " on" : "");
+    b.innerHTML = `<b>${s.title}</b><span>${s.why}</span>`;
+    b.onclick = () => {
+      if (state.busy) return;
+      document.querySelectorAll(".scene").forEach((x) => x.classList.remove("on"));
+      b.classList.add("on");
+      run(s);
+    };
+    box.appendChild(b);
+  });
+  run(state.scenes[0]);
+}
+
+async function run(scene) {
+  state.busy = true;
+  document.getElementById("title").textContent = scene.title;
+  document.getElementById("why").textContent = scene.why;
+  const steps = document.getElementById("steps");
+  const out = document.getElementById("out");
+  steps.innerHTML = "";
+  out.innerHTML = `<div class="empty">엔진 실행 중 <span class="typing"></span></div>`;
+  document.getElementById("clock").textContent = new Date().toLocaleTimeString("ko-KR");
+
+  const r = await fetch(`/api/run?scene=${scene.id}`, {method: "POST"});
+  const data = await r.json();
+  const res = data.results[data.results.length - 1];
+
+  let i = 0;
+  for (const step of res.steps) {
+    await new Promise((ok) => setTimeout(ok, 380));
+    const d = document.createElement("div");
+    d.className = "step";
+    d.innerHTML = `<div><span class="n">${String(++i).padStart(2, "0")}</span><code>${step.tool}</code></div>
+                   <div class="res">${summarise(step)}</div>`;
+    steps.appendChild(d);
+    if (steps.children.length > 6) steps.removeChild(steps.children[0]);
+  }
+
+  await new Promise((ok) => setTimeout(ok, 420));
+  const d = res.decision;
+  const ev = (d.evidence || []).slice(0, 5).map((e) => `<div>· ${e}</div>`).join("");
+  const files = (d.artifacts || []).map((f) => `<span class="file">${f.split("/").pop()}</span>`).join("");
+  const art = res.artifacts && res.artifacts[0]
+    ? `<div class="artifact">${res.artifacts[0].text.replace(/[<>&]/g, (c) => ({"<":"&lt;",">":"&gt;","&":"&amp;"}[c])).slice(0, 520)}</div>`
+    : "";
+  out.innerHTML = `<div class="decision">
+      <div class="verdict ${d.verdict}">${d.verdict.toUpperCase()}</div>
+      <div class="code">${d.reason_code}</div>
+      <div class="reason">${d.reason}</div>
+      ${ev ? `<div class="ev"><b>근거</b>${ev}</div>` : ""}
+      ${files ? `<div class="files">${files}</div>` : ""}
+      ${art}
+      <div class="ev" style="margin-top:10px"><b>도구 호출</b> ${res.steps.length}회 · 입력 ${res.event.type}</div>
+    </div>`;
+  state.busy = false;
+}
+
+load();
+</script>
+</body>
+</html>

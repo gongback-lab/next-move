@@ -25,8 +25,8 @@
 | 심사 항목 | 이 저장소의 어디 |
 | --- | --- |
 | 실제 유용성 (30) | `drafts.py` — 초안·캘린더·변경 알림을 파일로 남김. `runs/01_new_match/outbox/` |
-| 판단 정확성 (25) | `policy.py` — 중복·이미 신청·마감·자격·관심·여력의 6개 관문. `tests/test_policy.py` 14개 |
-| 작업 완수 (20) | `tools.py` 읽기 도구 5개 + 쓰기 2개, `deep_engine.py` Deep Agents 그래프, `runs/` 재현 기록 |
+| 판단 정확성 (25) | `policy.py` — 중복(같은 출처·다른 출처)·이미 신청·마감·자격·회피·관심·여력의 8단계 관문. `tests/test_policy.py` 14개 |
+| 작업 완수 (20) | `tools.py` 읽기 도구 5개 + 쓰기 3개, `deep_engine.py` Deep Agents 그래프, `runs/` 재현 기록 |
 | 개인화 (15) | `data/profile.yaml` 한 값만 바꿔도 판단이 달라짐 — `scripts/personalization_demo.py` |
 | 통제·추적 (10) | `tracing.py` JSONL 추적, `request_approval` 승인 대기, 거절 기록 후 재질문 없음 |
 
@@ -35,7 +35,7 @@
 ```bash
 pip install -e ".[dev]"          # 또는: pip install pyyaml pytest
 PYTHONPATH=src python -m nextmove.cli replay --all      # 8개 장면 재생
-PYTHONPATH=src python -m pytest -q                     # 14 tests
+PYTHONPATH=src python -m pytest -q                     # 17 tests
 PYTHONPATH=src python scripts/reference_run.py          # runs/ 재생성
 PYTHONPATH=src python scripts/personalization_demo.py   # 개인화 비교
 ```
@@ -57,16 +57,17 @@ PYTHONPATH=src python -m nextmove.cli deep scenarios/01_new_match.json
 src/nextmove/
   models.py       공고·사람·이벤트·판단 객체
   tools.py        읽기 도구(read_source, read_ledger, read_profile, find_same_event) + 쓰기(write_artifact, request_approval)
-  policy.py       6개 관문과 판단 코드
+  policy.py       8단계 관문과 판단 코드
   drafts.py       지원 초안·캘린더(.ics)·변경 알림 생성
   store.py        SQLite 장부: 본 것 / 신청한 것 / 판단 / 승인 대기
   tracing.py      실행 추적 JSONL
   engine.py       오프라인 엔진 (재현용)
   deep_engine.py  Deep Agents 그래프 + 규칙 검증(모델이 제안, 관문이 확인)
 data/             사람 프로필, 원문 픽스처
+demo/             데모 서버·화면·카드·영상 스크립트
 scenarios/        장면 8개 (입력 이벤트)
 runs/             핵심 실행 기록 5건 (커밋됨)
-tests/            14개 테스트
+tests/            17개 테스트 (관문 14 · Deep Agents 배선 3)
 ```
 
 ## 데이터에 대하여

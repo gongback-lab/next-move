@@ -34,8 +34,9 @@ SYSTEM_PROMPT = """당신은 한 사람의 개인 비서 '다음수'입니다.
 3. 판단 순서: 중복 → 이미 신청 → 마감 지남 → 자격 미달 → 관심 밖 → 여력 부족 → 실행.
 4. 외부로 나가는 행동(접수·메일·게시)은 반드시 request_approval로 승인을 받습니다.
    승인 없이 접수했다고 말하지 않습니다.
-5. 결과물은 write_artifact로 파일로 남깁니다. 사람이 바로 열어 쓸 수 있어야 합니다.
-6. 판단이 끝나면 아래 형식의 JSON을 workspace의 decision.json에 씁니다.
+5. 결과물은 write_artifact로, 최종 판단은 write_decision으로 파일에 남깁니다.
+   사람이 바로 열어 쓸 수 있어야 합니다.
+6. 판단은 아래 형식으로 write_decision에 넣습니다.
 
 {"verdict": "act|silent|decline|defer",
  "reason_code": "짧은_영문_코드",
@@ -91,6 +92,8 @@ def run_deep(
     """
     workspace = Path(workspace)
     workspace.mkdir(parents=True, exist_ok=True)
+    # write_decision writes into the run workspace, so the gate can read the model's own file.
+    tools.workspace = workspace
     agent = build_agent(tools, model=model)
     prompt = (
         "다음 이벤트를 처리하세요.\n\n"

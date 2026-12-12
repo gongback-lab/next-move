@@ -5,3 +5,13 @@ __pycache__/
 state/
 .venv/
 .env
+demo/raw/
+demo/seg/
+demo/server.log
+scratch/
+demo/raw/
+demo/seg/
+demo/*.webm
+demo/bed.mp3
+demo/server.log
+scratch/
